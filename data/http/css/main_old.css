@@ -1,0 +1,477 @@
+
+body{
+	--main-background-color: #353535;
+	--top-background-color: black;
+
+	margin: 0px;
+	padding: 0px;
+	background-color: var(--main-background-color);
+}
+
+#top{
+	background-color: var(--top-background-color);
+	height: 70px;
+	
+	.text{
+		color: white;
+		line-height: 70px;
+		margin-left: 10px;
+		font-size: 28px;
+	}
+}
+
+#top-menu{
+	position: absolute;
+	top: 20px;
+	right: 90px;
+	
+	transition: top 1s;
+	
+	.container{
+		height: 0px;
+		width: 200px;
+		overflow: hidden;
+		transition: height 1s;
+		background-color: var(--top-background-color);
+		border-radius: 0 0 10px 10px;
+		
+		.no-printer{
+			display: none;
+			background-color: red;
+			margin: 10px;
+			font-size: 19px;
+			text-align: center;
+			line-height: 130px;
+			color: yellow;
+			font-weight: bolder;
+			border-radius: 10px;
+		}
+		
+		.has_printer{
+			margin: 10px;
+			height: 130px;
+			border-radius: 10px;
+			overflow: auto;
+			
+			.printer-container{
+				color: white;
+				display: flex;
+				border-bottom: 1px solid gray;
+				cursor: pointer;
+				
+				&:last-child{
+					border: none;
+				}
+				
+				&:hover{
+					opacity: .8;
+				}
+				
+				.printer-logo{
+					width: 25px;
+					height: 25px;
+					border-radius: 25px;
+					background-image: url("../img/printer-logo.png");
+					background-size: 100%;
+				}
+				
+				.title{
+					font-size: 12px;
+					margin-left: 3px;
+				}
+			}
+		}
+		
+		.connected{
+			button{
+				width: calc(100% - 20px);
+				margin: 10px;
+				padding: 20px;
+				background-color: var(--main-background-color);
+				border: none;
+				border-radius: 10px;
+				font-weight: bolder;
+				cursor: pointer;
+					
+				&:hover{
+					opacity: .7;
+					color: gray;
+				}
+			}
+		}
+	}
+	
+	.logo{
+		background-color: var(--main-background-color);
+		width: 100px;
+		height: 100px;
+		border-radius: 100px;
+		transition: background-color 1s, border-radius 1s;
+		margin-left: 50px;
+		
+		.inner-logo{
+			background-color: var(--main-background-color);
+			position: relative;
+			top:5px;
+			left: 5px;
+			width: 90px;
+			height: 90px;
+			border-radius: 100px;
+			background-image: url("../img/is-connect.png");
+			background-size: 100%;
+			cursor: pointer;
+		}
+	}
+	
+	&.open{
+		top: 70px;
+		
+		.logo{
+			background-color: var(--top-background-color);
+			border-radius: 0 0 100px 100px;
+		}
+	}
+}
+
+#information{
+  position: absolute;
+  top: 90px;
+  left: 20px;
+  bottom: 30px;
+  width: 300px;
+  border-radius: 10px;
+  
+	.logo-container{
+		width: 100px;
+		height: 100px;
+		background-color: var(--top-background-color);
+		border-radius: 100px;
+		position: absolute;
+		top: 0px;
+		left: 100px;
+		
+		.logo{
+			background-color: var(--main-background-color);
+			width: 90px;
+			height: 90px;
+			position: relative;
+			top:5px;
+			left: 5px;
+			border-radius: 100px;
+			background-image: url("../img/is-connect.png");
+			background-size: 100%;
+		}
+	}
+	
+	.main{
+		background-color: var(--top-background-color);
+		position: absolute;
+		top: 45px;
+		left: 0px;
+		right: 0px;
+		bottom: 0px;
+		border-radius: 10px;
+		padding-top: 55px;
+		overflow: auto;
+		
+		fieldset{
+			border: none;
+			legend{
+				color: white;
+			}
+		}
+		
+		.no-printer{
+			background-color: red;
+			margin: 10px;
+			padding: 10px;
+			text-align: center;
+			font-weight: bolder;
+			color: yellow;
+			border-radius: 10px;
+			margin-bottom: 20px;
+			display: none;
+		}
+		
+		.has_printer{
+			background-color: var(--main-background-color);
+			padding: 10px;
+			margin: 10px;
+			border-radius: 10px;
+			
+			.elm{
+				display: flex;
+				border-bottom: 1px dotted lightgray;
+				
+				.name{
+					font-weight: bolder;
+					width: 75px;
+					flex-shrink: 0;
+				}
+				
+				&:last-child{
+					border-bottom: none;
+				}
+			}
+		}
+		
+		.printer-status{
+			background-color: var(--main-background-color);
+			margin: 10px;
+			padding: 10px;
+			border-radius: 10px;
+			display: none;
+			
+			.status{
+				--status: 0%;
+				background: linear-gradient(90deg, green var(--status), red 0%);
+				border-radius: 10px;
+				padding: 10px;
+				text-align: center;
+				font-weight: bolder;
+			}
+		}
+		
+		.file-view{
+			background-color: var(--main-background-color);
+			margin: 10px;
+			padding: 5px;
+			border-radius: 10px;
+			
+			.head{
+				display: flex;
+				.path{
+					width: calc(100% - 40px);
+					font-weight: bolder;
+				};
+				
+				.upload_file{
+					background-image: url("../img/gcode-upload.png");
+				}
+				
+				.create_directory{
+					background-image: url("../img/new-path.png");
+				}
+				
+				.img{
+					background-size: 100%;
+					width: 30px;
+					height: 30px;
+					cursor: pointer;
+				}
+			}
+			
+			.content{
+				border-top: 1px solid black;
+				width: 270px;
+				overflow: auto;
+				
+				.empty{
+					margin: 5px;
+					background-color: yellow;
+					padding: 5px;
+					font-weight: bolder;
+					border-radius: 10px;
+				}
+				
+				.node{
+					display: flex;
+					
+					&.parent{
+						line-height: 30px;
+						cursor: pointer;
+						.img{
+							background-image: url("../img/gcode-fil.png");
+						}
+					}
+					
+					.img, .option div{
+						width: 30px;
+						height: 30px;
+						background-size: 100% 100%;
+						flex-shrink: 0;
+					}
+					
+					.text{
+						line-height: 30px;
+						font-weight: bolder;
+						width: 100%;
+					}
+					
+					.option{
+						display: flex;
+						
+						div{
+							cursor: pointer;
+						}
+						
+						.print{
+							background-image: url("../img/print-file.png");
+						}
+						
+						.del{
+							background-image: url("../img/delete.png");
+						}
+					}
+					
+					&.dir{
+						.img{
+							background-image: url("../img/folder.png");
+						}
+						
+						.text{
+							cursor:pointer;
+						}
+						
+						.option{
+							.rename{
+									background-image: url("../img/rename-dir.png");
+							}
+							
+							.print{
+								display: none;
+							}
+						}
+					}
+					
+					&.file{
+						.img{
+							background-image: url("../img/gcode-fil.png");
+						}
+						
+						.option{
+							.rename{
+								background-image: url("../img/rename-file.png");
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+#mainlabels{
+	position: absolute;
+	left: 360px;
+	top: 90px;
+	right: 30px;
+	display: flex;
+	gap: 15px;
+	flex-wrap: wrap;
+	
+	.elm{
+		height: 100px;
+		min-width: 200px;
+		border-radius: 10px;
+		flex-grow: 1;
+		
+		img{
+			width: 50px;
+			height: 50px;
+			margin-top: 5px;
+			margin-left: 5px;
+		}
+		
+		.txt{
+			text-align: right;
+			padding: 9px;
+			font-weight: bolder;
+		}
+	}
+}
+
+#message-container{
+	position: absolute;
+	bottom: 0px;
+	right: 50px;
+	
+	.node{
+		margin: 30px;
+		font-size: 20px;
+		padding-left: 15px;
+		padding-right: 15px;
+		border-radius: 10px;
+		font-weight: bolder;
+		overflow: hidden;
+		transition: height 1s, padding 1s;
+		height: 70px;
+		line-height: 70px;
+		
+		&.fade{
+			height: 0px;
+			padding: 0px;
+		}
+		
+		&.error{
+			background-color: red;
+			color: yellow;
+		}
+		
+		&.okay{
+			background-color: green;
+		}
+	}
+}
+
+body.not-connected{
+	#top-menu{
+		.logo{
+			.inner-logo{
+				background-image: url("../img/no-connect.png");
+			}
+		}
+	}
+	
+	#information{
+		.main{
+			.has_printer{
+				display: none;
+			}
+			
+			.no-printer{
+				display: block;
+			}
+			
+			.file-view{
+				.content{
+					.node{
+						.option{
+							.print{
+								opacity: .5;
+								cursor: not-allowed;
+							}
+						}
+					}
+				}
+			}
+		}
+		
+		.logo-container{
+			.logo{
+				background-image: url("../img/no-connect.png");
+			}
+		}
+	}
+}
+
+body.printer{
+		.main{
+			.printer-status{
+				display: block !important;
+			}
+			
+			.file-view{
+				.content{
+					.node{
+						.option{
+							.print{
+								opacity: .5;
+								cursor: not-allowed !important;
+							}
+						}
+					}
+				}
+			}			
+		}
+}

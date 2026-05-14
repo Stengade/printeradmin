@@ -1,0 +1,257 @@
+body{
+	margin: 0px;
+	padding: 0px;
+	
+	--main-background-color: #353535;
+	--top-background-color: black;
+}
+
+#top{
+	background-color: var(--top-background-color);
+	height: 70px;
+	
+	.text{
+		cursor: pointer;
+		color: white;
+		line-height: 70px;
+		margin-left: 10px;
+		font-size: 28px;
+	}
+}
+
+#body{
+	position: absolute;
+	top: 70px;
+	left: 0px;
+	right: 0px;
+	bottom: 0px;
+	background-color: var(--main-background-color);
+}
+
+
+#init{
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	.image{
+		width: 100px;
+		height: 100px;
+		background-image: url("../img/loading.png");
+		background-size: 100% 100%;
+		animation-name: spin360;
+		animation-iteration-count: infinite;
+		animation-duration: 4s;
+		animation-timing-function: linear;
+		margin-left: 70px;
+	}
+	
+	.text{
+		margin-top: 30px;
+		font: bold 24px/1 sans-serif;
+	}
+}
+
+#home{
+	&.empty{
+		background-color: yellow;
+		margin: 30px;
+		padding: 30px;
+		font-size: 28px;
+		font-weight: bolder;
+		text-align: center;
+		border-radius: 10px;
+	}
+	
+	&:not(.empty){
+		display: flex;
+		padding: 20px;
+		gap: 20px;
+	
+		.elm{
+			background-color: var(--top-background-color);
+			color: white;
+			width: 300px;
+			height: 195px;
+			text-wrap: nowrap;
+			overflow: hidden;
+			border-radius: 10px;
+			padding: 12px;
+			cursor: pointer;
+	
+			img{
+				width: 100px;
+				height: 100px;
+				margin-left: 100px;
+			}
+			
+			.printjob{
+				height: 30px;
+  				border-radius: 30px;
+  				margin-bottom: 10px;
+			}
+			
+			&.printing{
+				.printjob{
+  					background-color: red;
+				}
+			}
+		}
+	}
+}
+
+#message-container{
+	position: absolute;
+	bottom: 0px;
+	right: 50px;
+	
+	.node{
+		margin: 30px;
+		font-size: 20px;
+		padding-left: 15px;
+		padding-right: 15px;
+		border-radius: 10px;
+		font-weight: bolder;
+		overflow: hidden;
+		transition: height 1s, padding 1s;
+		height: 70px;
+		line-height: 70px;
+		
+		&.fade{
+			height: 0px;
+			padding: 0px;
+		}
+		
+		&.error{
+			background-color: red;
+			color: yellow;
+		}
+		
+		&.okay{
+			background-color: green;
+		}
+	}
+}
+
+#left-menu{
+  	position: absolute;
+  	top: 20px;
+ 	left: 20px;
+  	bottom: 20px;
+  	width: 250px;
+  	border-radius: 10px;
+  	background-color: var(--top-background-color);
+  	
+  	legend{
+  		color: white;
+  	}
+  	
+  	.logo{
+  		height: 100px;
+  		.img{
+  			height: 80px;
+  			width: 80px;
+  			margin-left: 85px;
+  			margin-top: 10px;
+  			border-radius: 100px;
+  			background-image: url("../img/printer.png");
+ 			background-size: 100% 100%;
+ 			background-color: var(--main-background-color);
+  		}
+  	}
+  	
+  	.info{
+  		background-color: var(--main-background-color);
+  		margin: 10px;
+  		padding: 5px;
+  		border-radius: 10px;
+  		font-size: 14px;
+  		color: white;
+  		text-wrap: nowrap;
+  		
+  		.container{
+  			display: flex;
+  			overflow: hidden;
+  			
+  			.name{
+  				width: 60px;
+  				flex-shrink: 0;
+  			}
+  		}
+  	}
+  	
+  	.file-view{
+  		margin: 10px;
+  		border-radius: 10px;
+  		background-color: var(--main-background-color);
+  		border: none;
+  		
+  		.top{
+  			display: flex;
+  			border-bottom: 1px solid white;
+  			      
+  			.path{
+  				line-height: 30px;
+  				width: calc(100% - 60px);
+  				color: white;
+  				
+  				span{
+  					cursor: pointer;
+  					&.underscore{
+  						text-decoration: underline;
+  					}
+				}
+  			}
+  			
+  			.option{
+  				img{
+  					width: 30px;
+  					height: 30px;
+  					cursor: pointer;
+  				}
+  			}
+  		}
+  		
+  		.context{
+  			overflow: auto;
+  			
+  			.empty{
+  				background-color: yellow;
+  				margin: 10px;
+ 				border-radius: 10px;
+  				padding: 10px;
+  				text-align: center;
+ 				font-size: 18px;
+  				font-weight: bolder;
+  			}
+  			
+  			table{
+  				width: 205px;
+  				display: inline-block;
+  				
+  				img{
+  					width: 30px;
+  					height: 30px;
+  				}
+  				
+  				th{
+  					text-align: left;
+  				}
+  				
+  				tr[type="dir"]{
+  					th{
+  						cursor: pointer;
+  					}
+  				}
+  			}
+  		}
+  	}
+}
+
+@keyframes spin360{ 
+	from { 
+		transform: rotate(0deg); 
+    } to { 
+		transform: rotate(360deg); 
+    }
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>3D Printer admin</title>
+		<link rel="stylesheet" href="css/main.css">
+		<script src='js/main.js' type='module'></script>
+	</head>
+	<body class='not-connected'>
+		<div id='top'>
+			<div class='text'>
+				Your 3D printer admin
+			</div>
+		</div>
+		<div id='information'>
+			<div class='main'>
+				<div class='no-printer'>
+					No printer selected
+				</div>
+				<div class='has_printer'>
+					<div class='elm'>
+						<div class='name'>Machine</div>
+						<div class='value machine_name'></div>
+					</div>
+					<div class='elm'>
+						<div class='name'>Firmware</div>
+						<div class='value firmware'></div>
+					</div>
+					<div class='elm'>
+						<div class='name'>UUID</div>
+						<div class='value uuid'></div>
+					</div>
+				</div>
+				<fieldset class='printer-status'>
+					<legend>Print job</legend>
+					<div class='status'>
+						<span class='procent'></span> (<span class='time'></span>)
+					</div>
+				</fieldset>
+				<fieldset class='file-view'>
+					<legend>File Viewer</legend>
+					<div class='head'>
+						<div class='path'>/</div>
+						<div class='upload_file img' title='Upload file'></div>
+						<div class='create_directory img' title='Create path'></div>
+					</div>
+					<div class='content'>
+						<div class='empty'>
+							Current path is empty
+						</div>
+					</div>
+				</fieldset>
+			</div>
+			<div style='display: none'>
+				<input type='file' name='upload' accept=".gcode" id='upload_file'>
+			</div>
+			<div class='logo-container'>
+				<div class='logo'></div>
+			</div>
+		</div>
+		<div id='mainlabels'>
+		
+		</div>
+		<div id='top-menu'>
+			<div class='container'>
+				<div class='base no-printer'>
+					No printer was found
+				</div>
+				<div class='base has_printer'>
+				
+				</div>
+				<div class='base connected'>
+					<button id='button-autohome-printer'>Auto home</button>
+					<button id='button-deconnect-printer'>Disconnect printer</button>
+				</div>
+			</div>
+			<div class='logo'>
+				<div class='inner-logo'></div>
+			</div>
+		</div>
+	</body>
+</html>
